@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>EventConnect - Recommendation Demo</title>
+</head>
+<body>
+  <h1>EventConnect</h1>
+  <h3>Get events based on your project title</h3>
+
+  <input id="projectTitle" type="text" placeholder="Enter your project title" style="width: 400px;">
+  <button onclick="getRecommendations()">Recommend</button>
+
+  <h3>Recommended Events:</h3>
+  <div id="results"></div>
+
+  <script>
+    async function getRecommendations() {
+      const titleInput = document.getElementById("projectTitle");
+      const resultsDiv = document.getElementById("results");
+      const projectTitle = titleInput.value.trim();
+
+      if (!projectTitle) {
+        alert("Please enter a project title");
+        return;
+      }
+
+      resultsDiv.innerHTML = "Loading...";
+
+      try {
+        const res = await fetch("http://localhost:8000/recommend", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ project_title: projectTitle })
+        });
+
+        const data = await res.json();
+        const recs = data.recommendations || [];
+
+        if (recs.length === 0) {
+          resultsDiv.innerHTML = "<p>No matching events found.</p>";
+          return;
+        }
+
+        let html = "<ul>";
+        for (const ev of recs) {
+          html += `<li>
+            <strong>${ev.title}</strong><br>
+            Type: ${ev.type} | City: ${ev.city} | Date: ${ev.date}<br>
+            <a href="${ev.link}" target="_blank">View Event</a><br>
+            Score: ${ev.score.toFixed(3)}
+          </li><br>`;
+        }
+        html += "</ul>";
+        resultsDiv.innerHTML = html;
+
+      } catch (err) {
+        console.error(err);
+        resultsDiv.innerHTML = "Error fetching recommendations.";
+      }
+    }
+  </script>
+</body>
+</html>
