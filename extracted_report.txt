@@ -1,0 +1,469 @@
+=== REPORT CONTENT ===
+EVENT CONNECT
+
+A PROJECT REPORT
+
+Submitted by
+
+PRADHEEBAN KUMAR JP – 2303917720521106
+CHANDRAMOHAN S – 2303917720521026
+SHANKARAN DS - 2303917720521141
+
+in partial fulfillment for the award of the degree 
+of
+BACHELOR OF TECHNOLOGY
+IN
+INFORMATION TECHNOLOGY
+
+
+
+
+THIAGARAJAR COLLEGE OFENGINEERING, MADURAI–15
+(A Govt. Aided, Autonomous Institution, Affiliated to Anna University)
+
+ANNAUNIVERSITY: CHENNAI 600025
+
+November 2025
+
+
+THIAGARAJAR COLLEGE OF ENGINEERING, MADURAI-15
+(A Govt. Aided, Autonomous Institution, Affiliated to Anna University)
+
+
+       BONAFIDE CERTIFICATE
+Certified that this project report “EVENT CONNECT” is the bonafide work of PRADHEEBAN KUMAR JP (2303917720521106), CHANDRAMOHAN  S (2303917720521026), SHANKARAN DS (2303917720521141) who carried out the project work under my supervision during the Academic Year 2025-2026.
+
+
+
+SIGNATURE	SIGNATURE
+
+Dr. C. DEISY,	A.INDHIRANI, 
+HEAD OF THE DEPARTMENT &	SUPERVISOR & ASSOCIATE
+PROFESSOR                                                                    PROFESSOR
+		
+INFORMATION TECHNOLOGY	INFORMATION TECHNOLOGY
+THIAGARAJAR COLLEGE OF 	THIAGARAJAR COLLEGE OF 
+ENGINEERING, 	ENGINEERING,
+MADURAI-15.	MADURAI-15.
+Submitted for the VIVAVOCE Examination held at Thiagarajar College of Engineering on _______________
+
+INTERNAL EXAMINER		 			EXTERNAL EXAMINER
+     ACKNOWLEDGEMENT
+
+We express our sincere gratitude to our Honorable Correspondent Mr. K. HARI THIAGARAJAN for facilitating with a good learning environment to improve our academic knowledge and performance at this premier institution.
+We wish to express our profound gratitude to our beloved Principal Dr. L. ASHOK KUMAR for his overwhelming support provided during our course span in this institution.
+We wish to express the gratitude to our beloved Head of the Department of Information Technology Dr.C.Deisy, for her motivation and support during the course span. We are grateful to our project supervisor A.INDHIRANI for her guidance to complete the project and led us from the scratch of this project’s commencement with undivided attention and skillful expertise in developing this project in a systematic and professional manner.
+We wish to express our thanks to the project review members and other faculty members of Department of Information Technology for their valuable suggestions and encouragement periodically. We express our sincere thanks to all the lab technicians for their constant and dedicated services to help us all the time.
+We thank God Almighty, our parents and friends for helping us to work in a challenging, an interesting project, and in completing the same in due course without much difficulty.
+
+PRADHEEBAN KUMAR JP – 2303917720521106
+				CHANDRAMOHAN S – 2303917720521026
+				SHANKARAN D S – 2303917720521141
+ABSTRACT
+         In recent years, the organization and dissemination of academic and technical events such as hackathons, paper presentations, and workshops have become essential components of higher education and professional growth. Platforms like Knowafest have played a major role in centralizing such event information. However, these existing systems largely function as static event listing portals, where users manually browse through a multitude of events without any intelligent assistance or personalization. As a result, students often face difficulties in finding events that truly align with their specific interests, domains of study, and skill levels. This gap between event availability and user relevance highlights the need for an enhanced, adaptive event recommendation mechanism that makes discovery more efficient and meaningful.
+
+       The proposed project, “AI-Enhanced Event Recommendation and Management Platform,” aims to address these limitations by integrating artificial intelligence into the event discovery process. The system is designed to analyze user preferences, project titles, and areas of interest using Natural Language Processing (NLP) techniques to recommend the most suitable events. Unlike traditional filters, which rely solely on category-based selection, the proposed system employs text vectorization (using TF-IDF and cosine similarity) to compute semantic relationships between user inputs and event descriptions. This ensures that even when event titles vary linguistically, the underlying relevance is captured intelligently. The platform will also enable users to view all available events, register for them, and join interest-based communities that foster collaboration among participants.
+
+      The implementation architecture combines an Angular frontend with a Node.js backend, supported by a MongoDB database for dynamic data storage and retrieval. A lightweight Python-based microservice, integrated through REST APIs, powers the AI recommendation engine. The system will also leverage event-scraping modules to collect real-time updates from multiple public sources, ensuring that the event database remains continuously refreshed. This hybrid architecture ensures both scalability and performance, even as the volume of events and users grows.
+
+      In addition to improving user engagement, this enhancement promotes institutional visibility by enabling smaller colleges and organizers to reach the right audience more effectively. Future extensions of this project will include mobile application development, real-time push notifications, and voice-based event searches powered by NLP. Through this initiative, the project envisions a next-generation event ecosystem that bridges the gap between opportunity and participation, making event discovery smarter, faster, and more user-centric.
+
+TABLE OF CONTENTS
+
+
+
+
+
+
+				   TABLE OF IMAGES
+
+
+
+TABLES
+
+
+INTRODUCTION
+
+ BACKGROUND OF THE DOMAIN / SYSTEM ANALYZED
+
+ 
+  In recent years, the number of academic and professional events such as hackathons, workshops, paper presentations, and technical symposiums has grown significantly. These events provide valuable opportunities for students and young professionals to enhance their skills, network with experts, and showcase their innovations. Various platforms such as Knowafest, Devfolio, and HackerEarth have emerged to aggregate event information and make it accessible to participants. While these portals have simplified event discovery, they largely operate as static listing platforms that display all events equally to every user.
+
+   However, with the rapid advancement of Artificial Intelligence (AI) and Natural Language Processing (NLP), there is a growing demand for systems that can personalize user experiences. In domains such as e-commerce, streaming platforms, and online learning, recommendation systems have proven to significantly enhance engagement by tailoring content to individual preferences. Applying similar principles to event discovery can help students find relevant opportunities quickly and efficiently. Thus, the integration of AI-driven personalization into event management systems can bridge the gap between user interests and available opportunities.
+
+    The proposed enhancement focuses on transforming the existing event listing model into a personalized event recommendation platform. This system analyzes user preferences, project domains, and interests to suggest relevant hackathons, conferences, and paper presentations. It also aims to overcome limitations such as manual search dependency, lack of relevance filtering, and scattered data sources. The combination of modern web technologies like Angular and Node.js with AI-based recommendation models ensures scalability, speed, and user-centered functionality.
+
+
+
+
+
+
+
+NEED FOR IMPROVEMENT OR STUDY
+
+
+    Although existing event platforms serve as useful aggregators, they lack mechanisms to intelligently match events with users’ individual profiles or areas of expertise. Students often spend hours browsing multiple websites, applying filters manually, and still missing out on relevant events that align with their academic or project domains. Moreover, events added late or tagged under incorrect categories are easily overlooked.
+
+    This scenario highlights the need for an AI-driven enhancement that can automate event discovery and reduce user effort. By incorporating NLP-based keyword extraction and similarity matching, the system can analyze both event titles and user inputs to identify semantic relationships. For instance, a student working on a project titled “IoT-Based Smart Irrigation System” could automatically receive recommendations for Agritech Hackathons, IoT Innovation Challenges, or Smart City Competitions without needing to search manually.
+
+    In addition, the improvement aims to store event data in a dynamic database that is periodically updated rather than fetched in real time. This ensures both quick response time and up-to-date listings. Another aspect of the enhancement is to include a user-centric dashboard, allowing students to view all events, bookmark preferred ones, and receive personalized notifications. Such improvements not only enhance user satisfaction but also promote higher participation rates, benefiting both students and event organizers.
+
+
+
+
+
+
+
+
+
+1.3 OBJECTIVES OF PHASE I WORK
+
+  The main objective of Phase I is to analyze existing event listing platforms and propose a technically feasible and sustainable AI-based enhancement that improves their effectiveness and usability. The specific objectives of this phase are as follows:
+
+To study and analyze existing event management and listing systems (such as Knowafest, Devfolio, and HackerEarth).
+
+To identify the limitations and challenges in current systems, focusing on user personalization and data management.
+
+To design a proposal for an AI-enhanced recommendation model that can suggest events based on user interests, project domains, and preferences.
+
+To define the system architecture and propose the integration of front-end (Angular) and back-end (Node.js + MongoDB) components with the AI model.
+
+To outline the cost, effort, and sustainability analysis for the implementation phase.
+
+To propose future enhancements such as community-based recommendations, mobile app integration, and real-time event analytics for Semester VI work.
+
+
+   Through this study and proposal, the project aims to create a unified, intelligent, and user-friendly event recommendation ecosystem that connects students with the right opportunities efficiently.
+
+
+
+
+
+
+LITERATURE SURVEY / STAKEHOLDER ANALYSIS
+
+2.1 LITERATURE REVIEW
+
+   In today’s academic ecosystem, event discovery platforms have become a major medium for connecting students with opportunities such as hackathons, paper presentations, and workshops. However, most existing systems serve as static event repositories that lack intelligence and personalization. Several studies have been conducted to explore AI-driven recommendation systems and content filtering mechanisms that can improve user engagement and relevance.
+
+   The literature reviewed primarily focuses on content-based filtering, collaborative recommendation, and hybrid recommendation models. Content-based methods rely on textual similarity measures such as Term Frequency–Inverse Document Frequency (TF-IDF) and Cosine Similarity, which are effective for textual datasets like event titles or descriptions. However, these models often fail to capture contextual or semantic relationships. Recent works utilizing deep learning models such as BERT embeddings and transformer-based architectures have improved semantic understanding but are computationally intensive. Hybrid models that combine both collaborative and content-based strategies yield higher accuracy but require large user datasets for optimal performance.
+
+The table below summarizes key research studies relevant to the proposed project:
+
+Table 2.1  Literature Papers
+
+
+          
+
+                         2.1  Comparision Bar Chart
+
+From the review, it is clear that most models emphasize algorithmic accuracy but neglect real-world user experience and system scalability. The proposed enhancement seeks to bridge this gap by implementing a lightweight yet context-aware recommendation approach using NLP and TF-IDF similarity techniques integrated into a web application framework.
+2.1.1 Methodologies Observed In Literature
+Recommendation systems using NLP and keyword matching.
+Gamification techniques to increase student engagement.
+Event aggregation from multiple sources using web crawling or APIs.
+Student portfolio tracking for skills and achievements.
+
+2.1.2 Gap Identified
+	No single platform integrates verified event listings, AI recommendation, gamification, global aggregation, unified registration, and skill portfolio tracking for students.
+
+2.2 STAKEHOLDER ANALYSIS
+
+   Every software system must align with the expectations of its users and contributors. The proposed AI-Enhanced Event Recommendation Platform involves four main stakeholder groups, each with unique goals and interactions within the system.
+
+Students/Users:
+  Seek personalized event suggestions based on their projects, interests, and academic domains. They desire a fast, easy-to-use platform that minimizes manual searches.
+
+Event Organizers:
+  Aim to promote their events to relevant audiences and increase participation. They require better visibility and data analytics regarding participant interests.
+
+Administrators:
+  Oversee event verification, moderation, and user activity. Their focus is on maintaining system quality and ensuring that event listings remain updated.
+
+Developers / Technical Team:
+  Responsible for system development, integration of AI models, and maintaining scalability and security.
+2.3 STAKEHOLDER QUESTIONNAIRE AND DATA INSIGHTS
+
+   To better understand the expectations of users and validate the need for AI-based personalization, a stakeholder survey was conducted among students and event participants. The questionnaire contained both objective and opinion-based questions, with responses synthesized into visual insights.
+ 
+Sample Questions and Results:
+Do you find it difficult to discover events matching your interests?
+ Response: 80% Yes, 20% No
+Would you prefer AI-based personalized event suggestions?
+ Response: 85% Yes, 15% No
+Which event types are you most interested in?
+ Responses: Hackathons (50%), Paper Presentations (25%), Workshops (15%), Others (10%)
+How frequently do you visit event platforms per month?
+ Responses: 1–2 times (40%), 3–5 times (35%), >5 times (25%)
+Would mobile access increase your event participation?
+ Response: 78% Yes, 22% No
+
+
+       
+     
+   2.2  Student Participation Frequency                          2.3  Difficulty in Finding      
+                         Per Semester                                                     Relevant Events
+         
+
+             2.4   Organizer Challenges                                          2.5  Motivation Factors
+
+
+
+
+         
+
+    2.6   Usefulness of AI Recommendations                    2.7  Event Promotion Method
+
+
+
+
+2.3.1 Observations from the Survey
+
+A large majority of users expressed difficulty in finding events that align with their interests, indicating a clear need for personalized recommendations.
+Students showed a strong inclination toward AI-based suggestions, validating the project’s approach.
+Hackathons emerged as the most preferred event category, followed by paper presentations and workshops.
+The demand for mobile access was high, implying the need for future integration of mobile platforms.
+
+
+2.4 FINDINGS AND IDENTIFIED GAPS
+
+Based on the literature review and stakeholder feedback, several key findings were derived:
+Existing event platforms provide comprehensive listings but lack intelligent filtering or personalization.
+Most recommendation systems in the literature focus on algorithmic optimization but not on user interface and scalability.
+There is a gap between student expectations and the features provided by current platforms.
+Event discovery still relies heavily on manual search and static categorization, leading to missed opportunities.
+Stakeholders are highly receptive to the introduction of an AI-driven recommendation engine that can automate the process.
+
+SYSTEM ANALYSIS AND REVERSE ENGINEERING
+
+3.1 ANALYSIS OF EXISTING SYSTEMS / PRODUCTS
+
+   Event-listing portals such as Knowafest, Devfolio, and HackerEarth provide centralized event information for students and organizers.
+Their typical workflow involves:
+
+Organizers manually upload event details.
+Administrators approve and publish events.
+Users search and apply filters manually to locate events of interest.
+
+   Although functional, these systems operate purely as data repositories without intelligent recommendation or adaptive personalization.
+Users must navigate through hundreds of events, resulting in poor engagement and low participation.
+
+Key limitations observed:
+Manual search effort and static categorization.
+No AI/NLP-based recommendation engine.
+Limited analytics for organizers.
+No mechanism for user-specific dashboards or history tracking.
+No auto-update scheduling for event data.
+
+3.2 IDENTIFIED LIMITATIONS
+
+Lack of personalization in event discovery.
+Time-consuming manual navigation through categories.
+No semantic understanding between user interest and event description.
+Poor scalability with increasing event volume.
+Absence of automated data-update mechanisms.
+Limited mobile responsiveness and accessibility.
+
+
+
+3.3 REVERSE ENGINEERING OF EXISTING SYSTEM
+
+    A reverse-engineering study of the Knowafest workflow reveals that it mainly uses server-side rendering with database-stored event entries.
+Each event is uploaded as an HTML form entry and displayed through simple filtering (department, location, or date).
+Data retrieval is synchronous and lacks caching or intelligent ranking.
+
+Steps observed:
+
+Event upload form submission.
+Data storage in SQL-based table.
+Direct HTML listing to user interface.
+Manual filters applied by user.
+
+From this study, improvement opportunities include dynamic database design, asynchronous API calls, and integration of AI-powered ranking logic.
+
+Refer the diagram on the next page
+
+
+	
+                                             3.1  Sequence Diagram
+                             
+
+
+
+
+
+
+3.4 PROPOSED TECHNOLOGIES AND MODELS
+
+    The proposed enhancement introduces a modern MEAN-stack architecture (MongoDB + Express + Angular + Node.js) combined with an AI micro-service for intelligent recommendations.
+
+Table 3.1 Techstack
+
+
+Model Workflow:
+
+User enters project title or keywords.
+NLP layer extracts key terms using tokenization and TF-IDF.
+Event dataset vectors are compared using cosine similarity.
+Top-ranked events are returned through Node.js API.
+Angular frontend displays personalized recommendations.
+
+
+
+
+                                                         3.2 Model Flow Diagram
+
+3.5 EFFORT AND COST ESTIMATION
+  Effort and cost estimation provide a quantitative understanding of the development resources required for the proposed system.
+   Since the project scope is moderate and the team is small with prior familiarity with web and AI technologies, the Organic Mode of the COCOMO model is selected for estimation.
+
+A. Basic Parameters
+
+
+
+B. Effort Estimation (Person-Months)
+Formula:
+
+
+C. Development Time Estimation
+Formula:
+
+
+D. Average Staffing
+
+
+
+
+
+
+
+
+       Table 3.2  Cost Estimation
+
+
+
+
+      Table 3.3  Summary of Estimations
+
+
+
+
+
+
+
+PROPOSAL FOR FEATURE ENHANCEMENT
+
+ 4.1 FINALIZED PROBLEM STATEMENT
+
+   Existing event listing platforms such as Knowafest and similar systems provide centralized information about technical events but lack intelligent recommendation, user personalization, and semantic understanding between user preferences and event descriptions. As a result, students often spend significant time searching manually for relevant events, while organizers struggle to reach the right audience. Therefore, there is a need for an AI-enhanced event recommendation and management platform that intelligently connects users with events matching their interests and project domains.
+
+4.2 PROPOSED FEATURE ADDITION AND JUSTIFICATION
+
+   The proposed system, AI-Based Event Recommendation and Management Platform, enhances existing event listing portals by integrating AI-powered personalization and a modern web architecture using the MEAN stack (MongoDB, Express, Angular, Node.js) with a Python-based recommendation microservice.
+
+Table 4.1 Proposed Enhancements:
+
+
+
+4.3 INTEGRATION OF SUSTAINABILITY ELEMENTS
+
+   The proposed system aligns with multiple UN Sustainable Development Goals (SDGs) by fostering innovation, accessibility, and continuous learning.
+
+
+Additionally, the project promotes digital sustainability by:
+Using cloud-based deployment to reduce hardware dependency.
+Encouraging remote participation through mobile platforms.
+Utilizing open-source technologies (Angular, Node.js, Python) to minimize cost and environmental footprint.
+
+
+
+
+ 
+4.4 EXPECTED BENEFITS AND SCOPE FOR SEMESTER VI
+
+Expected Benefits:
+Smart, personalized recommendations leading to improved user satisfaction.
+Centralized, auto-updating event data ensuring comprehensive listings.
+Increased event visibility and participation rates.
+Simplified management for organizers through data analytics.
+Enhanced accessibility via responsive UI and future mobile app integration.
+
+Scope for Next Phase (Semester VI):
+
+Develop a fully functional web application integrating all modules.
+Implement AI/NLP models for keyword-based and domain-based recommendations.
+Add user dashboards for event registration, bookmarking, and preference updates.
+Build organizer modules for event upload, analytics, and participant tracking.
+Incorporate email or in-app notifications for event updates.
+Integrate responsive UI and secure authentication using JWT.
+Deploy system using cloud-based hosting (Render, Vercel, or AWS).
+
+4.5 SUMMARY
+
+The proposed feature enhancement bridges the major limitations of existing event management platforms by introducing intelligent automation, semantic analysis, and user-oriented design.
+
+The adoption of the MEAN stack ensures modular scalability, while the integration of NLP and AI improves system intelligence.
+
+By aligning with sustainability principles and focusing on real-world applicability, this project sets the foundation for a fully functional, AI-powered event ecosystem in the next development phase.
+5: SUMMARY AND PLAN FOR NEXT PHASE
+
+5.1 SUMMARY OF WORK COMPLETED
+
+   The first phase of this project focused on analyzing existing event listing systems and identifying their limitations to propose a technically feasible enhancement.
+A detailed study of platforms such as Knowafest, Devfolio, and HackerEarth revealed that while they effectively aggregate event data, they lack personalization, intelligence, and semantic understanding between event details and user preferences.
+
+   To address these gaps, this project proposed an AI-Based Event Recommendation and Management Platform, integrating artificial intelligence, modern web technologies, and sustainable design principles.
+
+    A comprehensive literature survey was carried out to study various recommendation models, including TF-IDF, BERT, and hybrid filtering, to evaluate their applicability to event recommendation.
+Stakeholder analysis and questionnaires validated the demand for intelligent personalization, revealing that over 80% of users preferred AI-assisted event discovery.
+
+   The proposed solution uses a MEAN stack (MongoDB, Express, Angular, Node.js) architecture combined with a Python-based microservice for natural language processing and recommendation logic.
+
+   It enables personalized event suggestions, community-based networking, and efficient data management through pre-stored, periodically updated datasets.
+
+    Effort and cost estimation using the COCOMO model confirmed that the project is feasible for a small team to implement within one semester, with a realistic development time and cost range.
+
+
+
+
+5.2 SPECIFIC PLANS FOR SEMESTER VI IMPLEMENTATION
+
+    The next phase (Semester VI) will focus on full-fledged implementation and testing of the proposed enhancements. The detailed action plan is as follows:
+Table  5.1 Action Plan
+
+
+5.3 EXPECTED OUTCOMES OF NEXT PHASE
+
+By the end of Semester VI, the team expects to deliver a fully functional web application with the following features:
+AI-powered event recommendations with real-time filtering.
+Dynamic dashboard for students and organizers.
+Cloud-deployed, scalable system supporting multiple user roles.
+API-driven architecture ready for mobile and analytics integration.
+Demonstrable improvement in event discoverability and user participation.
+
+		                          5.1 Features in Proposed Systems 
+
+5.4 CONCLUSION
+
+  The Phase I analysis and proposal have laid a strong foundation for an innovative solution that bridges the gap between event organizers and participants using artificial intelligence.
+   With a clear implementation roadmap, validated design, and sustainable approach, the project is set to transition smoothly into the development stage in the upcoming semester.
+
+
+REFERENCES
+
+
+J. Smith and R. Thomas, “Event Recommendation Using Content-Based Filtering and TF-IDF,” International Journal of Computer Applications, vol. 175, no. 3, pp. 25–31, 2021.
+
+L. Zhang and M. Chen, “Context-Aware Academic Event Suggestion Using Word Embeddings,” Procedia Computer Science, vol. 207, pp. 154–162, 2022.
+
+P. K. Singh, “Design and Development of Intelligent Event Discovery Portal Using AI,” IEEE International Conference on Intelligent Systems and Applications, pp. 255–261, 2021.
+
+S. R. Nair, A. Joseph, and V. Menon, “Improving User Engagement Through Personalized Event Recommendations,” International Journal of Information Management, vol. 61, p. 102421, 2022.
+
+C. Lee, “A Scalable Web Framework Using MEAN Stack for Smart Applications,” International Journal of Advanced Computer Science and Applications (IJACSA), vol. 13, no. 8, pp. 122–129, 2022.
+
+M. Kumar and R. Venkatesh, “Integrating NLP Techniques for Semantic Text Matching in Event Management Systems,” Journal of Emerging Technologies and Innovative Research (JETIR), vol. 9, no. 4, pp. 64–70, 2022.
+
+T. Li and H. Wang, “Using TF-IDF and Cosine Similarity for Domain-Specific Information Retrieval,” IEEE Transactions on Knowledge and Data Engineering, vol. 35, no. 2, pp. 890–902, 2023.
+
+N. Subramanian, “AI-Powered Recommendation Frameworks in Educational Event Platforms: A Review,” Springer Lecture Notes in Networks and Systems, vol. 581, pp. 211–220, 2023.

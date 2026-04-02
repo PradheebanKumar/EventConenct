@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Events | EventConnect</title>
+    <!-- Use Phosphor Icons for a clean, modern look -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="all-events">
+
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="ph-fill ph-intersect"></i> EventConnect
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Discover</a>
+            <a href="events.html" class="active">All Events</a>
+            <a href="saved.html">Saved <span id="saved-count">(0)</span></a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="section-title" style="margin-top: 2rem;">
+            <h2>Browse Database (<span id="total-events-count">0</span>)</h2>
+            <div style="display: flex; gap: 1rem;">
+                <select id="filter-type" class="search-box" style="padding: 0.5rem 1rem; cursor: pointer; border-radius: 8px;">
+                    <option value="all">All Types</option>
+                    <option value="Hackathon">Hackathons</option>
+                    <option value="Workshop">Workshops</option>
+                    <option value="Internship">Internships</option>
+                    <option value="Conference">Conferences</option>
+                </select>
+            </div>
+        </div>
+        
+        <div id="loading" class="loading-spinner"></div>
+        <div id="error-message" class="hidden">An error occurred fetching events.</div>
+        
+        <div id="results-container" class="events-grid">
+            <!-- Event Cards Injected Here via JS -->
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

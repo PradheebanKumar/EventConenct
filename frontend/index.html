@@ -1,64 +1,74 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>EventConnect - Recommendation Demo</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventConnect | AI Event Recommendation Engine</title>
+    <!-- Use Phosphor Icons for a clean, modern look -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Find the perfect hackathons, workshops, and internships using AI semantic search.">
 </head>
 <body>
-  <h1>EventConnect</h1>
-  <h3>Get events based on your project title</h3>
 
-  <input id="projectTitle" type="text" placeholder="Enter your project title" style="width: 400px;">
-  <button onclick="getRecommendations()">Recommend</button>
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="ph-fill ph-intersect"></i> EventConnect
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="active">Discover</a>
+            <a href="events.html">All Events</a>
+            <a href="saved.html">Saved <span id="saved-count">(0)</span></a>
+        </div>
+    </nav>
 
-  <h3>Recommended Events:</h3>
-  <div id="results"></div>
+    <header class="hero animate-fade-in">
+        <h1 class="title-font">Find Events That <br><span class="gradient-text">Actually Matter</span></h1>
+        <p>Stop scrolling through endless keyword searches. Tell our AI engine what you’re working on, and we’ll semantically match you with the perfect hackathons, workshops, and internships worldwide.</p>
+        
+        <form id="search-form" class="search-container">
+            <div class="search-box">
+                <i class="ph ph-sparkle" style="color: var(--accent-primary); font-size: 1.5rem; align-self: center; margin-left: 1rem;"></i>
+                <input 
+                    type="text" 
+                    id="project-input" 
+                    placeholder="e.g. 'I am building a smart agriculture IoT dashboard using React...'" 
+                    required
+                    autocomplete="off"
+                >
+                <button type="submit" class="btn-primary" id="search-btn">Match <i class="ph-bold ph-arrow-right" style="margin-left: 5px;"></i></button>
+            </div>
+            
+            <!-- Personalization Tags -->
+            <div style="margin-top: 1rem;">
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; text-align: left; padding-left: 2rem;">Personalize your match (Select up to 3):</p>
+                <div class="interests-selector" id="interests-container">
+                    <div class="chip" data-value="AI">Artificial Intelligence</div>
+                    <div class="chip" data-value="Web Development">Web Development</div>
+                    <div class="chip" data-value="Hardware">Hardware & IoT</div>
+                    <div class="chip" data-value="Cloud">Cloud Architecture</div>
+                    <div class="chip" data-value="Cybersecurity">Cybersecurity</div>
+                </div>
+            </div>
+        </form>
+    </header>
 
-  <script>
-    async function getRecommendations() {
-      const titleInput = document.getElementById("projectTitle");
-      const resultsDiv = document.getElementById("results");
-      const projectTitle = titleInput.value.trim();
+    <main>
+        <div id="results-state" class="hidden">
+            <div class="section-title">
+                <h2>AI Matches</h2>
+                <button class="btn-primary" style="background: var(--bg-tertiary); color: var(--text-main); font-weight: 500;" id="clear-btn">Clear Results</button>
+            </div>
+            
+            <div id="loading" class="loading-spinner hidden"></div>
+            <div id="error-message" class="hidden">An error occurred connecting to the AI Engine.</div>
+            
+            <div id="results-container" class="events-grid">
+                <!-- Event Cards Injected Here via JS -->
+            </div>
+        </div>
+    </main>
 
-      if (!projectTitle) {
-        alert("Please enter a project title");
-        return;
-      }
-
-      resultsDiv.innerHTML = "Loading...";
-
-      try {
-        const res = await fetch("http://localhost:8000/recommend", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ project_title: projectTitle })
-        });
-
-        const data = await res.json();
-        const recs = data.recommendations || [];
-
-        if (recs.length === 0) {
-          resultsDiv.innerHTML = "<p>No matching events found.</p>";
-          return;
-        }
-
-        let html = "<ul>";
-        for (const ev of recs) {
-          html += `<li>
-            <strong>${ev.title}</strong><br>
-            Type: ${ev.type} | City: ${ev.city} | Date: ${ev.date}<br>
-            <a href="${ev.link}" target="_blank">View Event</a><br>
-            Score: ${ev.score.toFixed(3)}
-          </li><br>`;
-        }
-        html += "</ul>";
-        resultsDiv.innerHTML = html;
-
-      } catch (err) {
-        console.error(err);
-        resultsDiv.innerHTML = "Error fetching recommendations.";
-      }
-    }
-  </script>
+    <script src="script.js"></script>
 </body>
 </html>

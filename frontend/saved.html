@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Events | EventConnect</title>
+    <!-- Use Phosphor Icons for a clean, modern look -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="saved-events">
+
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="ph-fill ph-intersect"></i> EventConnect
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Discover</a>
+            <a href="events.html">All Events</a>
+            <a href="saved.html" class="active">Saved <span id="saved-count">(0)</span></a>
+        </div>
+    </nav>
+
+    <main>
+        <header class="section-title" style="margin-top: 2rem;">
+            <h2>My Saved Events (<span id="total-saved-count">0</span>)</h2>
+        </header>
+        
+        <div id="no-saved-message" class="hidden" style="text-align: center; padding: 4rem 1rem; color: var(--text-muted);">
+            <i class="ph ph-bookmark-simple" style="font-size: 3rem; margin-bottom: 1rem; color: var(--glass-border);"></i>
+            <h3>No events saved yet</h3>
+            <p>Go to Discover or All Events to find something interesting!</p>
+            <a href="index.html" class="btn-primary" style="display: inline-block; margin-top: 1rem; text-decoration: none; padding: 10px 20px;">Discover Events</a>
+        </div>
+        
+        <div id="results-container" class="events-grid">
+            <!-- Event Cards Injected Here via JS -->
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

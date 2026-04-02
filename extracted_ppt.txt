@@ -1,0 +1,172 @@
+=== PPT CONTENT ===
+Existing ProductsKnowafest, Devfolio, HackerEarth / Kaggle Competitions
+Team No : 33
+Pradheeban Kumar J P
+Chandramohan S
+Shankaran D S
+
+Guide Name
+ Indirani A
+Event Connect
+Problem Statement
+“Students struggle to find events relevant to their project work because existing platforms only show general listings without understanding user needs. There is no AI system that analyzes a student's project title or interest and recommends suitable hackathons, paper presentations, conferences from multiple platforms.”
+Analysis of the existing systems
+Stakeholder Analysis
+Difficulty in Finding Relevant Events
+Organizer Challenges in Student Engagement
+Preferred Notification Method
+Organizer Event Promotion Method
+Lack of motivation due to not finding appropriate events
+Lack of authenticity
+No system directly takes student project title → recommends relevant events.
+Students highly prefer personalization → validates novelty of our system.
+Need notification system automatically notifies the user 
+Organizers manually upload event details.
+Administrators approve and publish events.
+Users search and apply filters manually to locate events of interest.
+Users must navigate through hundreds of events, resulting in poor engagement and low participation.
+
+
+Observations & Findings
+Proposed Enhancements and its Justifications
+Proposed System 
+
+
+To collect and aggregate academic events (hackathons, paper presentations, workshops, conferences etc.) from multiple portals like Knowafest, Devpost, HackerEarth, Unstop etc.
+To provide personalized event recommendations for students based on their project title and selected interests.
+To implement semantic similarity using NLP (TF-IDF + BERT embeddings) to match project title with relevant event topics.
+To provide dual browsing options:    Global View - All listed events    Personalized View - Recommended events
+To increase student participation in career-building opportunities by reducing search time and effort.
+
+Objectives of the Proposed System
+11
+
+Literature Survey
+Our System Workflow
+Event Collection :
+   Events are collected from multiple portals (Knowafest, Devpost, HackerEarth, Unstop, etc.) using web scraping or organizer upload.
+
+User Input :
+   Student enters their project title and optionally selects their area of interest (AI, IoT, ML, etc.) on the website.
+
+NLP Preprocessing :
+   The system cleans the project title and event text (Important keywords are extracted using NLP.
+
+Vectorization and Similarity Calculation :
+   Both the project title and event descriptions are converted into numeric vectors using TF-IDF or BERT embeddings. A similarity score is calculated for every event.
+
+Ranking & Recommendation :
+   Events are sorted based on their similarity score. Top N most relevant events are selected as personalized recommendations.
+
+Display to User :
+    Student sees:
+ Recommended Events section (personalized), and
+ View All Events section (normal global list with filters).
+
+Work Flow Diagram of the Proposed System
+
+
+System Architecture of the Proposed System
+What data do we use?
+Event Data :
+For each event we store in DB:
+title
+description
+type  (hackathon / workshop / paper presentation / conference / tech fest)
+tags   (AI, IoT, ML, Blockchain, etc.)
+date, location
+registration link, contact, source (Knowafest, Devpost, etc.)
+We can get this:
+Initially manually (few dummy entries),
+Then via web scraping (requests + BeautifulSoup) from event portals.
+
+import requests
+from bs4 import BeautifulSoup
+url = "https://www.knowafest.com/explore/events"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, "html.parser")
+events = []
+for card in soup.select(".event-block"):
+    title = card.select_one(".event-title").text.strip()
+    link = card.select_one("a")["href"]
+    date = card.select_one(".event-date").text.strip() if card.select_one(".event-date") else "Not Available"  
+    events.append({
+        "title": title,
+        "link": link,
+        "date": date
+    })
+for e in events:
+    print(e)
+
+Sample Scraping Code
+we are doing a solid, explainable, content-based model.
+
+Step 1: Text Preprocessing
+	
+On both user project title and event titles/descriptions
+Lowercase
+Remove Punctuation
+Remove Stopwords (like “the”, “a”, “is”)
+lemmatization (“running” → “run”) using spaCy
+
+What models do we use?
+ 
+Step 2: Feature Extraction (Vectorization)
+We use two techniques:
+TF-IDF (Term Frequency–Inverse Document Frequency)
+Library: sklearn.feature_extraction.text.TfidfVectorizer
+It converts text into a vector based on:
+How frequent a word is in that document,
+How rare it is across all documents
+Example:
+“IoT”, “Irrigation”, “Agriculture” will get high weight for a project on smart farming,
+Generic words like “system”, “design” get low weight.
+Result:
+Each project title and each event description → a numeric vector like [0.1, 0.03, 0.56, ...].
+
+BERT / Sentence Embeddings (semantic)
+Library: sentence-transformers → e.g. model 'all-MiniLM-L6-v2'
+This converts a sentence into a 384-dim vector that captures meaning.
+So “AI hackathon” and “Artificial Intelligence coding challenge” will be close in vector space.
+We can use either TF-IDF or BERT OR even combine them.
+
+
+Step 3: Similarity & Ranking
+
+      We use cosine similarity between:
+User project vector U
+Each event vector E
+       Formula:
+If similarity is near 1 → very similar.
+If near 0 → not related.
+We compute similarity of the user’s project title vs every event and sort events in descending order.
+Then we take Top-N events (like top 5 or top 10) as recommendations.
+
+Technical Flow Diagram of our Proposed System
+SDG Relevance
+
+SDG 4 – Quality Education: Promotes continuous learning through participation in academic events.
+
+SDG 8 – Decent Work & Economic Growth: Encourages skill enhancement and innovation for employability.
+
+SDG 9 – Industry, Innovation, and Infrastructure: Supports a digital ecosystem fostering collaboration and creativity.
+
+SDG 17 – Partnerships for Goals: Connects students, institutions, and event organizers on one platform.
+
+21
+Cost Analysis & Budgeting
+22
+Research Papers
+Sharma et al., “Event Recommendation using TF-IDF based Similarity,” IJAEMS, 2021.
+Lee & Kim, “Conference Recommendation using BERT Embeddings,” IEEE Xplore, 2020.
+Xu et al., “Hackathon Recommendation System,” arXiv, 2022.
+Kaur et al., “Web Event Aggregation using Scraping,” IJERT, 2019.
+Alharbi et al., “Personalized Social Recommender Systems,” ResearchGate, 2024.
+Goyal et al., “Academic Opportunity Recommendation for Students,” IJARCCE, 2023.
+
+ Websites Used
+Knowafest — https://www.knowafest.com
+Devpost — https://devpost.com
+HackerEarth — https://hackerearth.com
+Unstop — https://unstop.com
+

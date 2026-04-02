@@ -1,0 +1,202 @@
+[
+  {
+    "id": 100,
+    "title": "Global AI & Machine Learning Hackathon",
+    "description": "A 48-hour global hackathon challenging teams to build real-world computer vision and NLP applications using deep learning. Mentors from top tech companies.",
+    "type": "Hackathon",
+    "city": "Online",
+    "date": "2025-04-15",
+    "link": "https://example.com/ai-hack",
+    "tags": ["AI", "Machine Learning", "NLP"]
+  },
+  {
+    "id": 101,
+    "title": "React Next.js Frontend Symposium",
+    "description": "Learn the latest in web development, focusing on React 19, Next.js server components, and building accessible UI/UX. Includes hands-on workshops.",
+    "type": "Workshop",
+    "city": "San Francisco",
+    "date": "2025-05-10",
+    "link": "https://example.com/react-symposium",
+    "tags": ["Web Development", "React", "Frontend"]
+  },
+  {
+    "id": 102,
+    "title": "IoT Smart Home Challenge",
+    "description": "Build innovative hardware and software solutions for the connected home. Use microcontrollers, sensors, and cloud communication protocols like MQTT.",
+    "type": "Hackathon",
+    "city": "Berlin",
+    "date": "2025-06-01",
+    "link": "https://example.com/iot-smart-home",
+    "tags": ["IoT", "Hardware", "Embedded Systems"]
+  },
+  {
+    "id": 103,
+    "title": "AWS Cloud Architecture Certification Bootcamp",
+    "description": "An intensive one-week boot camp preparing students for the AWS Solutions Architect exam. Covers EC2, S3, Serverless, and containerization.",
+    "type": "Workshop",
+    "city": "Online",
+    "date": "2025-03-20",
+    "link": "https://example.com/aws-bootcamp",
+    "tags": ["Cloud", "AWS", "Backend"]
+  },
+  {
+    "id": 104,
+    "title": "Cybersecurity Capture The Flag (CTF)",
+    "description": "Compete against top universities in this 24-hour ethical hacking challenge. Categories include cryptography, web exploitation, and reverse engineering.",
+    "type": "Competition",
+    "city": "London",
+    "date": "2025-07-22",
+    "link": "https://example.com/cyber-ctf",
+    "tags": ["Cybersecurity", "Hacking", "Security"]
+  },
+  {
+    "id": 105,
+    "title": "Summer Internship: Backend Engineering at TechCorp",
+    "description": "A 12-week intensive internship focusing on building highly scalable backend microservices using Python, Go, and Kubernetes.",
+    "type": "Internship",
+    "city": "New York",
+    "date": "2025-06-15",
+    "link": "https://example.com/techcorp-intern",
+    "tags": ["Backend", "Python", "Microservices"]
+  },
+  {
+    "id": 106,
+    "title": "Blockchain & Web3 Developer Summit",
+    "description": "Learn how to write secure smart contracts, deploy decentralized applications (dApps), and understand the future of digital finance.",
+    "type": "Conference",
+    "city": "Dubai",
+    "date": "2025-08-05",
+    "link": "https://example.com/web3-summit",
+    "tags": ["Blockchain", "Web3", "Crypto"]
+  },
+  {
+    "id": 107,
+    "title": "Data Science & Predictive Analytics Workshop",
+    "description": "Hands-on workshop using Python, Pandas, and Scikit-learn to analyze large datasets and build predictive models for finance and healthcare.",
+    "type": "Workshop",
+    "city": "Chicago",
+    "date": "2025-04-25",
+    "link": "https://example.com/data-science-workshop",
+    "tags": ["Data Science", "Python", "Analytics"]
+  },
+  {
+    "id": 108,
+    "title": "Mobile App UI/UX Design Sprint",
+    "description": "Design the next viral app. A 2-day sprint focusing on user research, wireframing in Figma, and high-fidelity prototyping.",
+    "type": "Workshop",
+    "city": "Online",
+    "date": "2025-05-18",
+    "link": "https://example.com/ux-sprint",
+    "tags": ["UI/UX", "Design", "Mobile"]
+  },
+  {
+    "id": 109,
+    "title": "AR/VR Metaverse Builders Hackathon",
+    "description": "Use Unity and Unreal Engine to create immersive augmented and virtual reality experiences. Open to developers and 3D artists.",
+    "type": "Hackathon",
+    "city": "Los Angeles",
+    "date": "2025-09-12",
+    "link": "https://example.com/ar-vr-hack",
+    "tags": ["AR/VR", "Game Dev", "Metaverse"]
+  },
+  {
+    "id": 110,
+    "title": "FinTech Startup Pitch Day 2025",
+    "description": "Pitch your financial technology startup ideas to top venture capitalists. Focus on payment gateways, robo-advisors, and neo-banking.",
+    "type": "Conference",
+    "city": "Singapore",
+    "date": "2025-10-10",
+    "link": "https://example.com/fintech-pitch",
+    "tags": ["FinTech", "Startups", "Finance"]
+  },
+  {
+    "id": 111,
+    "title": "Robotics Control Systems Seminar",
+    "description": "Academic seminar covering inverse kinematics, PID controllers, and ROS (Robot Operating System) for autonomous navigation.",
+    "type": "Seminar",
+    "city": "Boston",
+    "date": "2025-04-30",
+    "link": "https://example.com/robotics-seminar",
+    "tags": ["Robotics", "Hardware", "ROS"]
+  },
+  {
+    "id": 112,
+    "title": "Full-Stack Web Development Bootcamp",
+    "description": "A comprehensive 10-week program teaching the MERN stack (MongoDB, Express, React, Node.js) from scratch to deployment.",
+    "type": "Workshop",
+    "city": "Online",
+    "date": "2025-07-01",
+    "link": "https://example.com/fullstack-bootcamp",
+    "tags": ["Web Development", "Full Stack", "JavaScript"]
+  },
+  {
+    "id": 113,
+    "title": "Game Development Jam 2025",
+    "description": "Build a fully playable video game based on a surprise theme in just 72 hours. Open to all skill levels using any game engine.",
+    "type": "Hackathon",
+    "city": "Online",
+    "date": "2025-08-20",
+    "link": "https://example.com/game-jam",
+    "tags": ["Game Dev", "C#", "Design"]
+  },
+  {
+    "id": 114,
+    "title": "DevOps & CI/CD Masterclass",
+    "description": "Master the art of continuous integration and continuous deployment. Learn Docker, Jenkins, GitHub Actions, and Terraform.",
+    "type": "Workshop",
+    "city": "Seattle",
+    "date": "2025-05-05",
+    "link": "https://example.com/devops-masterclass",
+    "tags": ["DevOps", "Cloud", "Automation"]
+  },
+  {
+    "id": 115,
+    "title": "Bioinformatics & Computational Biology Symposium",
+    "description": "Exploring the intersection of computer science and biology. Topics include genomic sequencing algorithms and predicting protein structures with deep learning.",
+    "type": "Conference",
+    "city": "San Diego",
+    "date": "2025-11-15",
+    "link": "https://example.com/bio-symposium",
+    "tags": ["Bioinformatics", "AI", "Science"]
+  },
+  {
+    "id": 116,
+    "title": "Cloud-Native App Development Internship",
+    "description": "Join our platform team for the summer. You will help migrate monolithic legacy systems into highly resilient Go-based microservices.",
+    "type": "Internship",
+    "city": "Toronto",
+    "date": "2025-06-01",
+    "link": "https://example.com/cloud-intern",
+    "tags": ["Cloud", "Go", "Backend"]
+  },
+  {
+    "id": 117,
+    "title": "Natural Language Processing (NLP) Research Conference",
+    "description": "The premier conference parsing the latest advancements in Large Language Models (LLMs), prompt engineering, and conversational AI.",
+    "type": "Conference",
+    "city": "Paris",
+    "date": "2025-12-05",
+    "link": "https://example.com/nlp-conference",
+    "tags": ["AI", "NLP", "Research"]
+  },
+  {
+    "id": 118,
+    "title": "GreenTech Sustainability Hackathon",
+    "description": "Code for good! Build software solutions aimed at reducing carbon footprints, optimizing energy grids, or promoting recycling.",
+    "type": "Hackathon",
+    "city": "Amsterdam",
+    "date": "2025-09-25",
+    "link": "https://example.com/greentech-hack",
+    "tags": ["Sustainability", "Tech for Good", "GreenTech"]
+  },
+  {
+    "id": 119,
+    "title": "Quantum Computing Introduction Workshop",
+    "description": "Beginner-friendly introduction to quantum mechanics concepts. Learn to write your first quantum circuits using IBM Qiskit.",
+    "type": "Workshop",
+    "city": "Online",
+    "date": "2025-05-28",
+    "link": "https://example.com/quantum-workshop",
+    "tags": ["Quantum Computing", "Physics", "Research"]
+  }
+]

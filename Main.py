@@ -1,15 +1,17 @@
+import json
+import os
+from typing import List, Optional
+
 from fastapi import FastAPI
 from pydantic import BaseModel
-from typing import List
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
-import requests
-from bs4 import BeautifulSoup
-from urllib.parse import urljoin
 from fastapi.middleware.cors import CORSMiddleware
+from sentence_transformers import SentenceTransformer, util
+import torch
 
+from scrape import scrape_knowafest_featured  # Assumes scrape.py exists and works
 
-app = FastAPI()
+app = FastAPI(title="EventConnect API", version="2.0.0")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],  
@@ -18,111 +20,118 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-BASE_URL = "https://www.knowafest.com/"
-SCRAPE_URL = "https://www.knowafest.com/explore/events"
+# 1. Initialize Sentence-BERT Model (Downloads automatically on first run)
+print("Loading UI Sentence-BERT Model...")
+model = SentenceTransformer('all-MiniLM-L6-v2')
+print("Model loaded successfully.")
 
+# 2. Data Strategy: Load Hybrid Data
+EVENTS = []  
 
-def scrape_knowafest_featured() -> List[dict]:
-    headers = {"User-Agent": "Mozilla/5.0"}
-
+def load_events():
+    global EVENTS
+    EVENTS.clear()
+    
+    # 2a. Load Static Database (Our 100% Reliable Source)
     try:
-        resp = requests.get(SCRAPE_URL, headers=headers, timeout=10)
-        resp.raise_for_status()
+        with open("events_database.json", "r", encoding="utf-8") as f:
+            static_events = json.load(f)
+            EVENTS.extend(static_events)
+            print(f"Loaded {len(static_events)} static events.")
     except Exception as e:
-        print("Error scraping Knowafest:", e)
-        return []
+        print(f"Error loading static DB: {e}")
+    # 2b. Load Live Scraped Data (Our Live Proof of Concept)
+    try:
+        scraped_events = scrape_knowafest_featured()
+        if scraped_events:
+            # Shift IDs so they don't clash with static DB
+            max_id = max([e.get('id', 0) for e in EVENTS]) if EVENTS else 0
+            for i, ev in enumerate(scraped_events):
+                ev['id'] = max_id + i + 1
+            EVENTS.extend(scraped_events)
+            print(f"Loaded {len(scraped_events)} live scraped events.")
+    except Exception as e:
+        print(f"Error scraping Knowafest: {e}")
 
-    soup = BeautifulSoup(resp.text, "html.parser")
-    events = []
+# Call immediately on startup
+load_events()
 
-    for i, card in enumerate(soup.select("a.card.card-ghost.card-transition-zoom.h-100"), start=1):
+# 3. Pre-compute Embeddings for all Events
+# We combine Title, Description, and Tags to get a rich semantic representation
+def get_event_text(e: dict) -> str:
+    tags = " ".join(e.get("tags", []))
+    desc = e.get("description", "")
+    return f"{e['title']} {desc} {tags}"
 
-        type_el = card.select_one("span.badge")
-        event_type = type_el.get_text(strip=True) if type_el else "Unknown"
-
-        title_el = card.select_one("p.card-text")
-        title = title_el.get_text(strip=True) if title_el else "No Title"
-
-        first_p = card.select_one("div.card-body > p")
-        city = ""
-        date = ""
-        if first_p:
-            city = first_p.contents[0].strip().replace('"', "")
-            span_date = first_p.select_one("span.fs-6.fw-bold.text-primary")
-            if span_date:
-                date = span_date.get_text(strip=True)
-
-        href = card.get("href", "")
-        link = urljoin(BASE_URL, href)
-
-        events.append({
-            "id": i,
-            "title": title,
-            "description": f"{event_type} in {city}",
-            "type": event_type,
-            "city": city,
-            "date": date,
-            "link": link,
-        })
-
-    print(f"Scraped {len(events)} events from Knowafest")
-    return events
+event_texts = [get_event_text(e) for e in EVENTS]
+print("Encoding event dataset to vectors...")
+event_embeddings = model.encode(event_texts, convert_to_tensor=True)
+print("Encoding complete.")
 
 
-SCRAPED_EVENTS = scrape_knowafest_featured()
-EVENTS = SCRAPED_EVENTS if SCRAPED_EVENTS else [
-    {
-        "id": 1,
-        "title": "AI Hackathon on Smart Agriculture",
-        "description": "Hackathon for AI and agriculture related projects.",
-        "type": "Hackathon",
-        "date": "2025-02-10",
-        "link": "https://example.com/ai-agri-hack"
-    }
-]
-
-
-
-event_texts: List[str] = [
-    f"{e['title']} {e.get('description', '')}" for e in EVENTS
-]
-
-vectorizer = TfidfVectorizer()
-event_tfidf_matrix = vectorizer.fit_transform(event_texts)
-
-
+# --- API Models ---
 class RecommendRequest(BaseModel):
     project_title: str
+    interests: Optional[List[str]] = []
 
+def get_smart_label(score: float) -> str:
+    if score >= 0.50:
+        return "Highly Relevant"
+    elif score >= 0.30:
+        return "Good Match"
+    elif score >= 0.15:
+        return "Potential Interest"
+    else:
+        return "Low Match"
 
+# --- Endpoints ---
 @app.get("/")
 def root():
-    return {"message": "EventConnect backend running"}
-
+    return {"message": "EventConnect AI Recommendation Engine Running", "total_events": len(EVENTS)}
 
 @app.get("/events")
-def get_events():
+def get_all_events():
     return {"events": EVENTS}
 
 @app.post("/recommend")
 def recommend(req: RecommendRequest):
-    user_vec = vectorizer.transform([req.project_title])
-    sims = cosine_similarity(user_vec, event_tfidf_matrix).flatten()
-    top_indices = sims.argsort()[::-1][:5]
+    if not EVENTS:
+         return {"project_title": req.project_title, "recommendations": []}
+
+    # Encode user's project title
+    # To support personalization, we inject their "interests" into the query
+    enriched_query = req.project_title
+    if req.interests:
+        enriched_query += " " + " ".join(req.interests)
+
+    user_embedding = model.encode(enriched_query, convert_to_tensor=True)
+    
+    # Calculate Cosine Similarity
+    cosine_scores = util.cos_sim(user_embedding, event_embeddings)[0]
+    
+    # Get Top N Results
+    top_results = torch.topk(cosine_scores, k=min(10, len(EVENTS)))
+    
     recs = []
-    for idx in top_indices:
-        if sims[idx] <= 0:
-            continue  # skip unrelated events
+    for score, idx in zip(top_results[0], top_results[1]):
+        score_val = score.item()
+        
+        # We can implement a threshold, e.g., don't show absolute junk (< 0.05)
+        if score_val < 0.05:
+            continue
+            
         ev = EVENTS[idx]
         recs.append({
             "id": ev["id"],
             "title": ev["title"],
-            "type": ev["type"],
-            "city": ev["city"],
-            "date": ev["date"],
-            "link": ev["link"],
-            "score": float(sims[idx])
+            "description": ev.get("description", ""),
+            "type": ev.get("type", "Event"),
+            "city": ev.get("city", "Online"),
+            "date": ev.get("date", "TBD"),
+            "link": ev.get("link", "#"),
+            "tags": ev.get("tags", []),
+            "score": round(score_val * 100, 1), # Percentage
+            "label": get_smart_label(score_val)
         })
-
 
     return {"project_title": req.project_title, "recommendations": recs}
