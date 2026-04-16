@@ -10,7 +10,7 @@ class UnstopScraper(BaseScraper):
     source_name = "Unstop"
 
     # Apify actor for Unstop hackathon scraper (internal ID from console URL)
-    APIFY_ACTOR_ID = "RAOROdoZanwmW27ht"
+    APIFY_ACTOR_ID = os.getenv("APIFY_ACTOR_ID", "")
 
     def scrape(self) -> list:
         events = []
