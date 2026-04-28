@@ -2,7 +2,6 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
-import json
 import os
 import sys
 
@@ -28,34 +27,10 @@ async def lifespan(app: FastAPI):
     print("  EventConnect API v2.0 Starting...")
     print("=" * 50)
 
-    count = await events_col.count_documents({})
-    if count == 0:
-        print("[Startup] Seeding events from events_database.json...")
-        try:
-            json_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "events_database.json")
-            with open(json_path, "r") as f:
-                static_events = json.load(f)
-            for event in static_events:
-                doc = {
-                    "title": event.get("title", ""),
-                    "description": event.get("description", ""),
-                    "type": event.get("type", "Event"),
-                    "tags": event.get("tags", []),
-                    "city": event.get("city", "Online"),
-                    "mode": "online",
-                    "registration_deadline": event.get("date", ""),
-                    "event_date": event.get("date", ""),
-                    "registration_link": event.get("link", ""),
-                    "source": "Static",
-                    "source_id": f"static_{event.get('id', '')}",
-                    "is_active": True,
-                    "deadline_passed": False,
-                    "scraped_at": ""
-                }
-                await events_col.insert_one(doc)
-            print(f"[Startup] Seeded {len(static_events)} static events")
-        except Exception as e:
-            print(f"[Startup] Seeding error: {e}")
+    # Remove any leftover static/dummy events from old seeding
+    deleted = await events_col.delete_many({"source": "Static"})
+    if deleted.deleted_count:
+        print(f"[Startup] Removed {deleted.deleted_count} old static/dummy events")
 
     await refresh_cache()
     setup_scheduler()
@@ -93,6 +68,29 @@ app.include_router(notification_router)
 async def root():
     total = await events_col.count_documents({"is_active": True})
     return {"message": "EventConnect API v2.0 Running", "total_active_events": total, "docs": "/docs"}
+
+
+@app.post("/admin/scrape")
+async def trigger_scrape():
+    """Manually trigger a scrape run."""
+    try:
+        from scrapers.scraper_manager import run_all_scrapers
+        import asyncio
+        asyncio.create_task(run_all_scrapers())
+        return {"message": "Scrape started in background"}
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.post("/admin/archive")
+async def trigger_archive():
+    """Manually trigger archiving of past events."""
+    try:
+        from notifier import archive_past_events
+        await archive_past_events()
+        return {"message": "Archive complete"}
+    except Exception as e:
+        return {"error": str(e)}
 
 
 if __name__ == "__main__":
