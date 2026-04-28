@@ -5,7 +5,7 @@ scheduler = AsyncIOScheduler()
 
 def setup_scheduler():
     from scrapers.scraper_manager import run_all_scrapers
-    from notifier import check_deadlines, archive_past_events
+    from notifier import check_deadlines, archive_past_events, send_weekly_digest
 
     # Scrape all platforms every 6 hours
     scheduler.add_job(
@@ -28,7 +28,7 @@ def setup_scheduler():
         replace_existing=True
     )
 
-    # Archive past events daily at midnight
+    # Archive past events + delete >7 day old archived events at midnight
     scheduler.add_job(
         archive_past_events,
         "cron",
@@ -39,5 +39,17 @@ def setup_scheduler():
         replace_existing=True
     )
 
+    # Weekly digest every Monday at 9 AM
+    scheduler.add_job(
+        send_weekly_digest,
+        "cron",
+        day_of_week="mon",
+        hour=9,
+        minute=0,
+        id="weekly_digest",
+        name="Weekly Digest",
+        replace_existing=True
+    )
+
     scheduler.start()
-    print("[Scheduler] Started — scraping every 6h, deadline check at 9AM daily")
+    print("[Scheduler] Started — scrape every 6h | deadline check 9AM | archive midnight | digest Monday 9AM")

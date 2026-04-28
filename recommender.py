@@ -44,6 +44,48 @@ async def refresh_cache():
     print(f"[Cache] Refreshed with {len(_events_cache)} events")
 
 
+async def semantic_search(query: str, filters: dict = {}, top_k: int = 30) -> list:
+    """BERT semantic search over all events. Filters (type/mode/org_category) applied after ranking."""
+    global _events_cache, _embeddings_cache
+
+    if not _events_cache:
+        await refresh_cache()
+
+    if not _events_cache:
+        return []
+
+    query_embedding = bert_model.encode(query, convert_to_tensor=True)
+    scores = util.cos_sim(query_embedding, _embeddings_cache)[0]
+    top_results = torch.topk(scores, k=min(top_k * 3, len(_events_cache)))
+
+    results = []
+    for score, idx in zip(top_results[0], top_results[1]):
+        score_val = score.item()
+        if score_val < 0.05:
+            continue
+        event = dict(_events_cache[idx.item()])
+
+        # Apply hard filters after semantic ranking
+        if not event.get("is_active", True):
+            continue
+        if filters.get("type") and filters["type"].lower() not in event.get("type", "").lower():
+            continue
+        if filters.get("mode") and filters["mode"].lower() not in event.get("mode", "").lower():
+            continue
+        if filters.get("org_category") and filters["org_category"].lower() not in (event.get("organizer_category") or "").lower():
+            continue
+
+        event["_id"] = str(event["_id"])
+        event["score"] = round(score_val * 100, 1)
+        event["label"] = get_label(score_val)
+        results.append(event)
+
+        if len(results) >= top_k:
+            break
+
+    return results
+
+
 async def get_recommendations(project_title: str, interests: list = []):
     global _events_cache, _embeddings_cache
 
@@ -77,16 +119,28 @@ async def get_recommendations(project_title: str, interests: list = []):
 
 async def explain_match(project_title: str, event: dict) -> str:
     try:
+        event_type = event.get('type', 'event')
+        event_title = event.get('title', '')
+        tags = ', '.join(event.get('tags', []))
+        description = event.get('description', '')
+
         prompt = f"""
-A student has a project titled: "{project_title}"
+You are a hackathon mentor helping a student pitch their project to a competition.
 
-They are considering this event:
-- Title: {event.get('title', '')}
-- Description: {event.get('description', 'N/A')}
-- Tags: {', '.join(event.get('tags', []))}
-- Type: {event.get('type', '')}
+Student's project: "{project_title}"
+Event: "{event_title}" ({event_type})
+Event focus: {description[:200]}
+Event tags: {tags}
 
-In 2-3 sentences, explain specifically why this event is relevant to their project and what they could gain from participating. Be encouraging, specific, and actionable. Avoid generic phrases.
+Give the student 3 specific, practical things:
+
+1. **Pitch angle** — In one sentence, how should they frame "{project_title}" specifically for "{event_title}"? What aspect should they highlight?
+
+2. **What to build/show** — What feature or demo would impress the judges at this specific event given its theme?
+
+3. **How to title it** — Suggest a sharper, more compelling project title they could use when submitting to this event.
+
+Be direct, specific, and actionable. No generic advice. Talk directly to the student as "you".
         """
         response = _gemini_client.models.generate_content(
             model="gemini-2.0-flash",
@@ -94,5 +148,6 @@ In 2-3 sentences, explain specifically why this event is relevant to their proje
         )
         return response.text
     except Exception as e:
-        print(f"[Gemini] Error: {e}")
-        return "This event aligns with your project's technical domain and offers an excellent opportunity to showcase your work and connect with like-minded innovators."
+        print(f"[Gemini] Error type: {type(e).__name__}")
+        print(f"[Gemini] Error detail: {e}")
+        return f"[Gemini error: {type(e).__name__}: {str(e)[:200]}]"

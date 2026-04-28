@@ -45,6 +45,12 @@ async def mark_read(notif_id: str, current_user=Depends(get_current_user)):
         raise HTTPException(status_code=404, detail="Notification not found")
 
 
+@router.delete("")
+async def clear_all_notifications(current_user=Depends(get_current_user)):
+    result = await notifications_col.delete_many({"user_email": current_user["email"]})
+    return {"message": f"Cleared {result.deleted_count} notifications"}
+
+
 @router.delete("/{notif_id}")
 async def delete_notification(notif_id: str, current_user=Depends(get_current_user)):
     try:

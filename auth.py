@@ -6,9 +6,11 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from database import users_col
 import os
 
-SECRET_KEY = os.getenv("JWT_SECRET", "eventconnect_secret_2025")
-ALGORITHM = "HS256"
-EXPIRE_MINUTES = 10080  # 7 days
+SECRET_KEY = os.getenv("JWT_SECRET")
+if not SECRET_KEY:
+    raise RuntimeError("JWT_SECRET is not set in .env — cannot start server")
+ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
+EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "10080"))
 
 security = HTTPBearer()
 
