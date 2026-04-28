@@ -3,6 +3,7 @@ uvicorn[standard]
 motor
 pymongo
 python-jose[cryptography]
+bcrypt
 python-dotenv
 sentence-transformers
 torch
