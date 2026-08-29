@@ -6,6 +6,7 @@ import API from '../api/axios'
 const NAV = [
   { to: '/', icon: '⊞', label: 'Dashboard' },
   { to: '/discover', icon: '✦', label: 'Discover AI' },
+  { to: '/ask-ai', icon: '⚡', label: 'Ask AI' },
   { to: '/events', icon: '◈', label: 'All Events' },
   { to: '/saved', icon: '♥', label: 'Saved' },
   { to: '/notifications', icon: '◎', label: 'Notifications', badge: true },
