@@ -1,9 +1,16 @@
-# ── Secrets & environment ──────────────────────────────────────────────
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment variables
 .env
 .env.*
 !.env.example
 
-# ── Python ─────────────────────────────────────────────────────────────
+# Python
 __pycache__/
 *.py[cod]
 *.pyo
@@ -11,29 +18,29 @@ __pycache__/
 *.so
 *.egg
 *.egg-info/
-dist/
-build/
 .eggs/
 
-# ── Virtual environments ────────────────────────────────────────────────
+# Virtual environments
 venv/
 .venv/
 env/
 ENV/
 
-# ── IDE & OS ────────────────────────────────────────────────────────────
+# IDE & OS
 .vscode/
 .idea/
+.claude/
 .review2-inspect/
 *.DS_Store
 Thumbs.db
 desktop.ini
 
-# ── Logs ───────────────────────────────────────────────────────────────
+# Logs
 *.log
 logs/
+npm-debug.log*
 
-# ── Pytest / coverage ──────────────────────────────────────────────────
+# Pytest / coverage
 .pytest_cache/
 .coverage
 htmlcov/
