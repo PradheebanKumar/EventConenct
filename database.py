@@ -23,3 +23,4 @@ db = client.eventconnect
 users_col = db.users
 events_col = db.events
 notifications_col = db.notifications
+agent_sessions_col = db.agent_sessions

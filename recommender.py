@@ -1,6 +1,7 @@
 from sentence_transformers import SentenceTransformer, util
 import torch
 from google import genai
+from langchain_groq import ChatGroq
 from database import events_col
 from dotenv import load_dotenv
 import os
@@ -8,6 +9,11 @@ import os
 load_dotenv()
 
 _gemini_client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+_pitch_fallback_llm = ChatGroq(
+    model="openai/gpt-oss-20b",
+    api_key=os.getenv("GROQ"),
+    temperature=0.4,
+)
 
 print("Loading BERT model...")
 bert_model = SentenceTransformer("all-MiniLM-L6-v2")
@@ -143,11 +149,17 @@ Give the student 3 specific, practical things:
 Be direct, specific, and actionable. No generic advice. Talk directly to the student as "you".
         """
         response = _gemini_client.models.generate_content(
-            model="gemini-2.0-flash",
+            model="gemini-flash-latest",
             contents=prompt
         )
         return response.text
     except Exception as e:
-        print(f"[Gemini] Error type: {type(e).__name__}")
-        print(f"[Gemini] Error detail: {e}")
-        return f"[Gemini error: {type(e).__name__}: {str(e)[:200]}]"
+        print(f"[Pitch AI] Primary error type: {type(e).__name__}")
+        print(f"[Pitch AI] Primary error detail: {e}")
+        try:
+            response = _pitch_fallback_llm.invoke(prompt)
+            return response.content if isinstance(response.content, str) else str(response.content)
+        except Exception as fallback_error:
+            print(f"[Pitch AI] Fallback error type: {type(fallback_error).__name__}")
+            print(f"[Pitch AI] Fallback error detail: {fallback_error}")
+            return f"[Pitch AI error: {type(fallback_error).__name__}: {str(fallback_error)[:200]}]"

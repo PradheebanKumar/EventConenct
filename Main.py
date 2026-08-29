@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 load_dotenv()
 
-from database import events_col
+from database import client, events_col
 from recommender import refresh_cache
 from scheduler import setup_scheduler
 
@@ -18,6 +18,7 @@ from routes.auth_routes import router as auth_router
 from routes.user_routes import router as user_router
 from routes.event_routes import router as event_router
 from routes.notification_routes import router as notification_router
+from routes.agent_routes import router as agent_router
 
 
 @asynccontextmanager
@@ -44,7 +45,8 @@ async def lifespan(app: FastAPI):
     # --- SHUTDOWN ---
     from scheduler import scheduler
     if scheduler.running:
-        scheduler.shutdown()
+        scheduler.shutdown(wait=False)
+    client.close()
     print("[Shutdown] EventConnect API stopped")
 
 
@@ -62,6 +64,7 @@ app.include_router(auth_router)
 app.include_router(user_router)
 app.include_router(event_router)
 app.include_router(notification_router)
+app.include_router(agent_router)
 
 
 @app.get("/")
@@ -87,12 +90,18 @@ async def trigger_archive():
     """Manually trigger archiving of past events."""
     try:
         from notifier import archive_past_events
-        await archive_past_events()
-        return {"message": "Archive complete"}
+        await archive_past_events(delete_immediately=True)
+        return {"message": "Immediate archive cleanup complete"}
     except Exception as e:
         return {"error": str(e)}
 
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=False)
+    uvicorn.run(
+        "main:app",
+        host="0.0.0.0",
+        port=8000,
+        reload=False,
+        timeout_graceful_shutdown=5,
+    )

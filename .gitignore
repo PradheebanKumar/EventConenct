@@ -24,6 +24,7 @@ ENV/
 # ── IDE & OS ────────────────────────────────────────────────────────────
 .vscode/
 .idea/
+.review2-inspect/
 *.DS_Store
 Thumbs.db
 desktop.ini

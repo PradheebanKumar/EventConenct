@@ -2,6 +2,16 @@ from database import users_col, events_col, notifications_col
 from datetime import datetime, timedelta
 
 
+def _is_valid_deadline(deadline: str) -> bool:
+    if not deadline or not isinstance(deadline, str):
+        return False
+    try:
+        datetime.strptime(deadline, "%Y-%m-%d")
+        return True
+    except Exception:
+        return False
+
+
 async def create_notification(user_email: str, event_id: str, notif_type: str, message: str):
     # Avoid duplicate notifications of the same type for same event
     existing = await notifications_col.find_one({
@@ -114,15 +124,38 @@ async def check_deadlines():
         print(f"[Notifier] check_deadlines error: {e}")
 
 
-async def archive_past_events():
-    """Run daily at midnight. Mark events with past deadlines as inactive."""
+async def archive_past_events(delete_immediately: bool = False):
+    """Archive expired events. Manual runs can also hard-delete them immediately."""
     try:
         today = datetime.utcnow().strftime("%Y-%m-%d")
+
+        # Keep no-deadline or malformed-deadline events active, but mark them explicitly.
+        unknown_result = await events_col.update_many(
+            {
+                "$or": [
+                    {"registration_deadline": {"$exists": False}},
+                    {"registration_deadline": None},
+                    {"registration_deadline": ""},
+                    {"registration_deadline": {"$not": {"$regex": r"^\d{4}-\d{2}-\d{2}$"}}},
+                ]
+            },
+            {
+                "$set": {
+                    "deadline_unknown": True,
+                    "deadline_passed": False,
+                }
+            }
+        )
+        if unknown_result.modified_count:
+            print(f"[Archive] Flagged {unknown_result.modified_count} events with unknown deadlines")
 
         # Mark as deadline passed
         result = await events_col.update_many(
             {
-                "registration_deadline": {"$lt": today, "$ne": ""},
+                "registration_deadline": {
+                    "$regex": r"^\d{4}-\d{2}-\d{2}$",
+                    "$lt": today,
+                },
                 "deadline_passed": False,
                 "is_active": True
             },
@@ -130,11 +163,23 @@ async def archive_past_events():
                 "$set": {
                     "deadline_passed": True,
                     "is_active": False,
+                    "deadline_unknown": False,
                     "archived_at": datetime.utcnow().isoformat()
                 }
             }
         )
         print(f"[Archive] Marked {result.modified_count} events as deadline passed")
+
+        if delete_immediately:
+            immediate_delete = await events_col.delete_many({
+                "deadline_passed": True,
+                "registration_deadline": {
+                    "$regex": r"^\d{4}-\d{2}-\d{2}$",
+                    "$lt": today,
+                }
+            })
+            print(f"[Archive] Immediately deleted {immediate_delete.deleted_count} expired events")
+            return
 
         # Hard delete events that have been archived for more than 7 days
         cutoff = (datetime.utcnow() - timedelta(days=7)).isoformat()
