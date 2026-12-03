@@ -44,3 +44,9 @@ npm-debug.log*
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Local document / presentation build artifacts
+.codex-build/
+presentation-output/
+report-output/
+review3-output/

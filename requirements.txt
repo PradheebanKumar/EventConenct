@@ -14,3 +14,7 @@ beautifulsoup4
 pydantic[email]
 python-multipart
 scikit-learn
+langchain-core
+langchain-groq
+langchain-google-genai
+langsmith

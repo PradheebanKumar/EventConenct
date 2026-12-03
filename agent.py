@@ -7,11 +7,15 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# LangSmith tracing — must be set before langchain imports
-os.environ["LANGCHAIN_TRACING_V2"] = "true"
-os.environ["LANGCHAIN_ENDPOINT"] = "https://api.smith.langchain.com"
-os.environ["LANGCHAIN_API_KEY"] = os.getenv("LANGSMITH", "")
-os.environ["LANGCHAIN_PROJECT"] = "EventConnect-Agent"
+# LangSmith tracing — configure before LangChain imports, but keep it optional.
+_langsmith_api_key = os.getenv("LANGSMITH", "").strip()
+if _langsmith_api_key:
+    os.environ["LANGCHAIN_TRACING_V2"] = "true"
+    os.environ["LANGCHAIN_ENDPOINT"] = "https://api.smith.langchain.com"
+    os.environ["LANGCHAIN_API_KEY"] = _langsmith_api_key
+    os.environ["LANGCHAIN_PROJECT"] = "EventConnect-Agent"
+else:
+    os.environ["LANGCHAIN_TRACING_V2"] = "false"
 
 from langchain_groq import ChatGroq
 from langchain_google_genai import ChatGoogleGenerativeAI
